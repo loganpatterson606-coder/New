@@ -53,3 +53,24 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia("(prefers-reduced-motio
 }else{
  document.querySelectorAll(".reveal").forEach(element=>element.style.opacity="1");
 }
+
+/* Mandatory Terms of Use gate. The versioned key makes future terms updates re-prompt visitors. */
+const tosGate=document.getElementById("tosGate");
+const tosCheck=document.getElementById("tosAgreeCheck");
+const tosAccept=document.getElementById("tosAccept");
+const tosStorageKey="nova-terms-accepted-v1";
+let tosAccepted=false;
+try{tosAccepted=localStorage.getItem(tosStorageKey)==="yes";}catch(error){}
+if(tosGate&&!tosAccepted){
+ tosGate.hidden=false;
+ document.body.classList.add("tos-locked");
+ const firstFocus=tosCheck;
+ window.setTimeout(()=>firstFocus?.focus(),0);
+}
+tosCheck?.addEventListener("change",()=>{if(tosAccept)tosAccept.disabled=!tosCheck.checked;});
+tosAccept?.addEventListener("click",()=>{
+ if(!tosCheck?.checked)return;
+ try{localStorage.setItem(tosStorageKey,"yes");}catch(error){}
+ if(tosGate)tosGate.hidden=true;
+ document.body.classList.remove("tos-locked");
+});
