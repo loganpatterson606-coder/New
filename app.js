@@ -61,16 +61,26 @@ const tosAccept=document.getElementById("tosAccept");
 const tosStorageKey="nova-terms-accepted-v1";
 let tosAccepted=false;
 try{tosAccepted=localStorage.getItem(tosStorageKey)==="yes";}catch(error){}
+const pageRegions=[document.querySelector(".header"),document.querySelector("main"),document.querySelector(".footer")].filter(Boolean);
 if(tosGate&&!tosAccepted){
  tosGate.hidden=false;
  document.body.classList.add("tos-locked");
- const firstFocus=tosCheck;
- window.setTimeout(()=>firstFocus?.focus(),0);
+ pageRegions.forEach(region=>region.inert=true);
+ window.setTimeout(()=>tosCheck?.focus(),0);
 }
+tosGate?.addEventListener("keydown",event=>{
+ if(event.key!=="Tab")return;
+ const focusable=[...tosGate.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled)')];
+ if(!focusable.length)return;
+ const first=focusable[0],last=focusable[focusable.length-1];
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+});
 tosCheck?.addEventListener("change",()=>{if(tosAccept)tosAccept.disabled=!tosCheck.checked;});
 tosAccept?.addEventListener("click",()=>{
  if(!tosCheck?.checked)return;
  try{localStorage.setItem(tosStorageKey,"yes");}catch(error){}
  if(tosGate)tosGate.hidden=true;
  document.body.classList.remove("tos-locked");
+ pageRegions.forEach(region=>region.inert=false);
 });
