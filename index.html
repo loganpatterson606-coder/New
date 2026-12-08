@@ -16,12 +16,28 @@
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
+  <section class="tos-gate" id="tosGate" role="dialog" aria-modal="true" aria-labelledby="tosTitle" aria-describedby="tosDescription" hidden>
+    <div class="tos-gate-panel">
+      <div class="tos-gate-kicker"><span class="tos-gate-mark">N</span> NOVA / ACCESS AGREEMENT</div>
+      <p class="tos-gate-overline">BEFORE YOU CONTINUE</p>
+      <h1 id="tosTitle">A few ground rules.</h1>
+      <p id="tosDescription" class="tos-gate-copy">NOVA is an educational resource. By entering, you agree to use its content responsibly, respect applicable laws, and only assess digital systems where you have clear permission.</p>
+      <div class="tos-gate-terms">
+        <a href="terms.html" target="_blank" rel="noopener">Read the Terms of Use <span>OPEN</span></a>
+        <a href="privacy.html" target="_blank" rel="noopener">Read the Privacy Notice <span>OPEN</span></a>
+      </div>
+      <label class="tos-check"><input type="checkbox" id="tosAgreeCheck"><span class="custom-check" aria-hidden="true"></span><span>I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</span></label>
+      <button class="tos-accept" id="tosAccept" type="button" disabled>Agree and enter NOVA <span>ENTER</span></button>
+      <p class="tos-gate-footnote">You must agree to the Terms of Use to access this website. Your choice is saved in this browser.</p>
+    </div>
+  </section>
+
   <header class="header">
     <a class="wordmark" href="#top" aria-label="NOVA home">NOVA<span>.</span></a>
     <nav class="nav" id="mainNav" aria-label="Main navigation">
       <a href="#intelligence">Intelligence</a><a href="#domains">Domains</a><a href="#frontier">Research</a><a href="#principles">Principles</a>
     </nav>
-    <div class="header-right"><span class="live-status"><i></i> INDEPENDENT KNOWLEDGE PLATFORM</span><a class="header-link" href="#library">Explore library <b>↗</b></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></div>
+    <div class="header-right"><span class="live-status"><i></i> INDEPENDENT KNOWLEDGE PLATFORM</span><a class="header-link" href="#library">Explore library <b>OPEN</b></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></div>
   </header>
 
   <main id="top">
@@ -31,7 +47,7 @@
         <h1 class="hero-title"><span>Understand</span><br><span class="outline-word">the threat.</span><br><span>Protect what</span><br><span class="accent-word">matters.</span></h1>
         <div class="hero-bottom reveal">
           <p class="hero-intro">A serious look at cybersecurity: the systems we depend on, the risks that challenge them, and the decisions that make them safer.</p>
-          <a class="circle-link" href="#intelligence" aria-label="Scroll to intelligence"><span>↓</span></a>
+          <a class="circle-link" href="#intelligence" aria-label="Scroll to intelligence"><span>GO</span></a>
         </div>
       </div>
       <div class="hero-side" aria-hidden="true">
@@ -45,14 +61,14 @@
         </div>
         <div class="side-caption"><span>FIG 01</span><span>THE CONNECTED ATTACK SURFACE</span></div>
       </div>
-      <div class="hero-footer"><span>INDEPENDENT / EDUCATIONAL / DEFENSIVE</span><span>SCROLL TO EXPLORE <b>↓</b></span><span>EST. 2026</span></div>
+      <div class="hero-footer"><span>INDEPENDENT / EDUCATIONAL / DEFENSIVE</span><span>SCROLL TO EXPLORE <b>SCROLL</b></span><span>EST. 2026</span></div>
     </section>
 
     <section class="manifesto section-wrap" id="intelligence">
       <div class="section-meta"><span>02 / THE BIG PICTURE</span><span>01 — 04</span></div>
       <div class="manifesto-grid">
         <h2 class="reveal">Security is not a product.<br><em>It is a way of thinking.</em></h2>
-        <div class="manifesto-copy reveal"><p>Every connected service creates dependencies. Every dependency introduces risk. Cybersecurity is the discipline of understanding those risks and making deliberate choices about how to reduce them.</p><p>NOVA is built for people who want more than headlines or surface-level advice. Explore the principles, technologies, threats and ethical questions shaping the digital world.</p><a class="text-arrow" href="#library">Enter the knowledge base <b>↗</b></a></div>
+        <div class="manifesto-copy reveal"><p>Every connected service creates dependencies. Every dependency introduces risk. Cybersecurity is the discipline of understanding those risks and making deliberate choices about how to reduce them.</p><p>NOVA is built for people who want more than headlines or surface-level advice. Explore the principles, technologies, threats and ethical questions shaping the digital world.</p><a class="text-arrow" href="#library">Enter the knowledge base <b>OPEN</b></a></div>
       </div>
       <div class="metric-row">
         <div><span class="metric-index">A /</span><strong>Understand</strong><p>Build a clear mental model of how systems work.</p></div>
@@ -65,9 +81,9 @@
       <div class="section-meta"><span>03 / KNOWLEDGE LIBRARY</span><span>CHOOSE A DISCIPLINE</span></div>
       <div class="section-heading"><h2>Go beyond<br><em>the obvious.</em></h2><p>Structured learning paths. Real concepts. No coding tutorials, hype or shortcuts.</p></div>
       <div class="path-grid">
-        <a class="path-card path-large" href="#foundations"><div class="path-top"><span>PATHWAY 01</span><span>FOUNDATIONAL</span></div><div class="path-graphic graphic-grid"><div class="graphic-cross"></div><div class="graphic-square"></div><span>01</span></div><div class="path-bottom"><div><h3>Security foundations</h3><p>Core principles, terminology, risk and the architecture of trust.</p></div><b>↗</b></div></a>
-        <a class="path-card" href="#defence"><div class="path-top"><span>PATHWAY 02</span><span>APPLIED</span></div><div class="path-graphic graphic-wave"><div class="wave-line"></div><div class="wave-line"></div><div class="wave-line"></div><span>02</span></div><div class="path-bottom"><div><h3>Threats &amp; defence</h3><p>Understand common attack patterns and the controls that reduce risk.</p></div><b>↗</b></div></a>
-        <a class="path-card" href="#frontier"><div class="path-top"><span>PATHWAY 03</span><span>ADVANCED</span></div><div class="path-graphic graphic-orbit"><i></i><i></i><i></i><span>03</span></div><div class="path-bottom"><div><h3>Advanced systems</h3><p>Complex environments, assurance, research and emerging technology.</p></div><b>↗</b></div></a>
+        <a class="path-card path-large" href="#foundations"><div class="path-top"><span>PATHWAY 01</span><span>FOUNDATIONAL</span></div><div class="path-graphic graphic-grid"><div class="graphic-cross"></div><div class="graphic-square"></div><span>01</span></div><div class="path-bottom"><div><h3>Security foundations</h3><p>Core principles, terminology, risk and the architecture of trust.</p></div><b>OPEN</b></div></a>
+        <a class="path-card" href="#defence"><div class="path-top"><span>PATHWAY 02</span><span>APPLIED</span></div><div class="path-graphic graphic-wave"><div class="wave-line"></div><div class="wave-line"></div><div class="wave-line"></div><span>02</span></div><div class="path-bottom"><div><h3>Threats &amp; defence</h3><p>Understand common attack patterns and the controls that reduce risk.</p></div><b>OPEN</b></div></a>
+        <a class="path-card" href="#frontier"><div class="path-top"><span>PATHWAY 03</span><span>ADVANCED</span></div><div class="path-graphic graphic-orbit"><i></i><i></i><i></i><span>03</span></div><div class="path-bottom"><div><h3>Advanced systems</h3><p>Complex environments, assurance, research and emerging technology.</p></div><b>OPEN</b></div></a>
       </div>
     </section>
 
@@ -76,13 +92,13 @@
       <div class="section-heading"><h2>One discipline.<br><em>Many layers.</em></h2><p>Select a domain to see what it protects, why it matters and the questions professionals ask.</p></div>
       <div class="domain-interface">
         <div class="domain-menu" role="tablist" aria-label="Cybersecurity domains">
-          <button class="domain-tab active" role="tab" aria-selected="true" data-domain="identity"><span>01</span> Identity &amp; access <b>↗</b></button>
-          <button class="domain-tab" role="tab" aria-selected="false" data-domain="network"><span>02</span> Networks &amp; infrastructure <b>↗</b></button>
-          <button class="domain-tab" role="tab" aria-selected="false" data-domain="data"><span>03</span> Data &amp; privacy <b>↗</b></button>
-          <button class="domain-tab" role="tab" aria-selected="false" data-domain="application"><span>04</span> Application security <b>↗</b></button>
-          <button class="domain-tab" role="tab" aria-selected="false" data-domain="cloud"><span>05</span> Cloud &amp; supply chain <b>↗</b></button>
-          <button class="domain-tab" role="tab" aria-selected="false" data-domain="human"><span>06</span> Human factors <b>↗</b></button>
-          <button class="domain-tab" role="tab" aria-selected="false" data-domain="response"><span>07</span> Detection &amp; response <b>↗</b></button>
+          <button class="domain-tab active" role="tab" aria-selected="true" data-domain="identity"><span>01</span> Identity &amp; access <b>OPEN</b></button>
+          <button class="domain-tab" role="tab" aria-selected="false" data-domain="network"><span>02</span> Networks &amp; infrastructure <b>OPEN</b></button>
+          <button class="domain-tab" role="tab" aria-selected="false" data-domain="data"><span>03</span> Data &amp; privacy <b>OPEN</b></button>
+          <button class="domain-tab" role="tab" aria-selected="false" data-domain="application"><span>04</span> Application security <b>OPEN</b></button>
+          <button class="domain-tab" role="tab" aria-selected="false" data-domain="cloud"><span>05</span> Cloud &amp; supply chain <b>OPEN</b></button>
+          <button class="domain-tab" role="tab" aria-selected="false" data-domain="human"><span>06</span> Human factors <b>OPEN</b></button>
+          <button class="domain-tab" role="tab" aria-selected="false" data-domain="response"><span>07</span> Detection &amp; response <b>OPEN</b></button>
         </div>
         <article class="domain-panel" role="tabpanel" aria-live="polite">
           <div class="panel-meta"><span id="domainCode">DOMAIN / 01</span><span>FIELD NOTES</span></div>
@@ -172,7 +188,7 @@
       <span class="closing-index">NOVA / END OF OVERVIEW</span>
       <h2>Stay curious.<br><em>Stay responsible.</em></h2>
       <p>Better security starts with better questions. Keep learning, challenge assumptions and make the safer choice.</p>
-      <a class="header-link" href="#top">Back to the beginning ↑</a>
+      <a class="header-link" href="#top">Back to the beginning </a>
     </section>
   </main>
 
