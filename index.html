@@ -15,7 +15,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
+  <div class="ambient-scene" aria-hidden="true"><span class="ambient-orb orb-a"></span><span class="ambient-orb orb-b"></span><span class="ambient-orb orb-c"></span><div class="ambient-grid"></div><div class="ambient-network"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="noise" aria-hidden="true"></div>
   <section class="tos-gate" id="tosGate" role="dialog" aria-modal="true" aria-labelledby="tosTitle" aria-describedby="tosDescription" hidden>
     <div class="tos-gate-panel">
       <div class="tos-gate-kicker"><span class="tos-gate-mark">N</span> NOVA / ACCESS AGREEMENT</div>
@@ -35,7 +35,7 @@
   <header class="header">
     <a class="wordmark" href="#top" aria-label="NOVA home">NOVA<span>.</span></a>
     <nav class="nav" id="mainNav" aria-label="Main navigation">
-      <a href="#intelligence">Intelligence</a><a href="#domains">Domains</a><a href="#frontier">Research</a><a href="#principles">Principles</a>
+      <a href="#intelligence">Intelligence</a><a href="#domains">Domains</a><a href="#labs">Interactive lab</a><a href="#frontier">Research</a><a href="#principles">Principles</a>
     </nav>
     <div class="header-right"><span class="live-status"><i></i> INDEPENDENT KNOWLEDGE PLATFORM</span><a class="header-link" href="#library">Explore library <b>OPEN</b></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></div>
   </header>
@@ -132,6 +132,74 @@
         <div class="threat-row"><span>03 / SYSTEM</span><div><h3>Misconfiguration</h3><p>Excessive permissions, exposed services and neglected updates create avoidable risk.</p></div><b>REDUCE EXPOSURE</b></div>
         <div class="threat-row"><span>04 / NETWORK</span><div><h3>Service disruption</h3><p>Availability planning, traffic controls, redundancy and continuity measures.</p></div><b>MAINTAIN RESILIENCE</b></div>
       </div>
+    </section>
+
+    <section class="labs section-wrap" id="labs">
+      <div class="section-meta"><span>07 / INTERACTIVE SECURITY LAB</span><span>TRY IT YOURSELF</span></div>
+      <div class="section-heading"><h2>Learn by<br><em>doing.</em></h2><p>Short, safe demonstrations let you practise spotting risk and making better security decisions. Nothing you enter is sent to a server.</p></div>
+      <div class="lab-grid">
+        <article class="lab-card">
+          <div class="lab-card-top"><span>DEMO 01 / EMAIL TRIAGE</span><span>2 MIN</span></div>
+          <h3>Would you trust this message?</h3>
+          <p class="lab-lead">A delivery notification arrives unexpectedly. Inspect the clues and decide what to do.</p>
+          <div class="mock-email">
+            <div><span>FROM</span><strong>Parcel Updates &lt;notice@parcel-track-alert.example&gt;</strong></div>
+            <div><span>SUBJECT</span><strong>Action required: delivery held</strong></div>
+            <p>Your parcel is on hold. Confirm your details immediately to arrange redelivery. You have 30 minutes before the request expires.</p>
+            <span class="mock-link">Review delivery details</span>
+          </div>
+          <label class="lab-label" for="phishChoice">YOUR DECISION</label>
+          <select id="phishChoice" class="lab-select">
+            <option value="">Choose an action</option>
+            <option value="click">Open the link to check the delivery</option>
+            <option value="verify">Visit the courier's official website or app independently</option>
+            <option value="reply">Reply and ask the sender to prove who they are</option>
+          </select>
+          <button class="lab-button" id="phishCheck" type="button">Check my decision</button>
+          <p class="lab-feedback" id="phishFeedback" aria-live="polite">Look for pressure, unexpected requests and links that you cannot independently verify.</p>
+        </article>
+        <article class="lab-card">
+          <div class="lab-card-top"><span>DEMO 02 / PASSWORD HYGIENE</span><span>LIVE ESTIMATE</span></div>
+          <h3>Explore passphrase strength.</h3>
+          <p class="lab-lead">Type a made-up example, not a real password. This local demo checks length and variety in your browser only.</p>
+          <label class="lab-label" for="passwordDemo">SAMPLE PASSPHRASE</label>
+          <input class="lab-input" id="passwordDemo" type="text" autocomplete="off" spellcheck="false" placeholder="Try a fictional passphrase">
+          <div class="strength-track" aria-hidden="true"><span id="strengthBar"></span></div>
+          <div class="strength-line"><strong id="strengthLabel">NOT CHECKED</strong><span id="strengthBits">0 / 4 checks</span></div>
+          <ul class="strength-checks" id="strengthChecks">
+            <li data-check="length">12 or more characters</li><li data-check="variety">More than one character type</li><li data-check="words">Not a common/simple pattern</li><li data-check="unique">Avoids repeated characters</li>
+          </ul>
+          <p class="lab-note">A longer, unique passphrase is generally easier to remember and harder to guess. A browser-only score is not a guarantee of security.</p>
+        </article>
+      </div>
+      <article class="knowledge-card">
+        <div class="lab-card-top"><span>KNOWLEDGE CHECK / 04 QUESTIONS</span><span>SELF-ASSESSMENT</span></div>
+        <div class="knowledge-heading"><div><h3>Test what you know.</h3><p class="lab-lead">Choose one answer for each question, then check your result. Explanations appear after submission.</p></div><span class="quiz-mark">N / Q</span></div>
+        <form id="knowledgeQuiz">
+          <fieldset class="quiz-question"><legend><span>01</span> What does the principle of least privilege mean?</legend>
+            <label><input type="radio" name="q1" value="a"> Give users broad access to avoid delays</label>
+            <label><input type="radio" name="q1" value="b"> Give identities only the access needed for their tasks</label>
+            <label><input type="radio" name="q1" value="c"> Remove access controls inside a trusted network</label>
+          </fieldset>
+          <fieldset class="quiz-question"><legend><span>02</span> What is the safest response to an unexpected message asking you to sign in urgently?</legend>
+            <label><input type="radio" name="q2" value="a"> Use the message link before it expires</label>
+            <label><input type="radio" name="q2" value="b"> Reply with your details to confirm your identity</label>
+            <label><input type="radio" name="q2" value="c"> Verify through a known, independent channel</label>
+          </fieldset>
+          <fieldset class="quiz-question"><legend><span>03</span> Which statement best describes multi-factor authentication?</legend>
+            <label><input type="radio" name="q3" value="a"> Using evidence from at least two different factor categories</label>
+            <label><input type="radio" name="q3" value="b"> Using two passwords from the same category</label>
+            <label><input type="radio" name="q3" value="c"> Changing one password twice in a row</label>
+          </fieldset>
+          <fieldset class="quiz-question"><legend><span>04</span> What should you do if you discover a security incident at work?</legend>
+            <label><input type="radio" name="q4" value="a"> Delete anything suspicious and keep it quiet</label>
+            <label><input type="radio" name="q4" value="b"> Follow the organisation's reporting and response process</label>
+            <label><input type="radio" name="q4" value="c"> Investigate beyond your authorised access to find the cause</label>
+          </fieldset>
+          <div class="quiz-actions"><button class="lab-button" type="submit">Mark my answers</button><button class="lab-reset" id="quizReset" type="reset">Reset</button><strong id="quizScore" aria-live="polite">NOT SUBMITTED</strong></div>
+          <div class="quiz-results" id="quizResults" aria-live="polite" hidden></div>
+        </form>
+      </article>
     </section>
 
     <section class="frontier" id="frontier">
