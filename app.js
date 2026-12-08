@@ -84,3 +84,58 @@ tosAccept?.addEventListener("click",()=>{
  document.body.classList.remove("tos-locked");
  pageRegions.forEach(region=>region.inert=false);
 });
+
+/* Interactive learning lab: all examples run locally in this browser. */
+const phishCheck=document.getElementById("phishCheck");
+phishCheck?.addEventListener("click",()=>{
+ const choice=document.getElementById("phishChoice").value;
+ const output=document.getElementById("phishFeedback");
+ const messages={
+  verify:["good","Good call. Open the courier's known app or type its official address yourself. The urgency, unexpected request and unfamiliar sender are warning signs."],
+  click:["bad","Avoid opening the link. Unexpected urgency and a request for details are common phishing signals. Verify through the organisation's official app or website instead."],
+  reply:["bad","Do not engage with a suspicious sender. A reply does not prove their identity. Verify independently using contact details you already trust."]
+ };
+ if(!choice){output.dataset.state="bad";output.textContent="Choose an action first, then check your decision.";return;}
+ output.dataset.state=messages[choice][0];output.textContent=messages[choice][1];
+});
+const passwordDemo=document.getElementById("passwordDemo");
+passwordDemo?.addEventListener("input",()=>{
+ const value=passwordDemo.value;
+ const checks={
+  length:value.length>=12,
+  variety:[/[a-z]/.test(value),/[A-Z]/.test(value),/[0-9]/.test(value),/[^A-Za-z0-9]/.test(value)].filter(Boolean).length>=2,
+  words:value.length>0&&!/^(password|qwerty|letmein|123456|admin)/i.test(value),
+  unique:value.length>0&&!/(.)\1{2,}/.test(value)
+ };
+ const passed=Object.values(checks).filter(Boolean).length;
+ document.querySelectorAll(".strength-checks li").forEach(item=>item.classList.toggle("passed",!!checks[item.dataset.check]));
+ document.getElementById("strengthBar").style.width=(passed*25)+"%";
+ document.getElementById("strengthLabel").textContent=value.length?["VERY WEAK","WEAK","FAIR","GOOD","STRONG"][passed]:"NOT CHECKED";
+ document.getElementById("strengthBits").textContent=passed+" / 4 checks";
+});
+const quiz=document.getElementById("knowledgeQuiz");
+const quizAnswers={q1:"b",q2:"c",q3:"a",q4:"b"};
+const quizExplanations={
+ q1:["Least privilege limits each identity to the access required for its legitimate work.","Broad access increases the impact of mistakes or compromised accounts.","A trusted network does not remove the need for access controls."],
+ q2:["Urgent links can lead to credential theft; verify the request independently.","Do not disclose personal details to an unverified sender.","Use a known website, app or contact method rather than the message link."],
+ q3:["MFA combines different factor categories, such as knowledge, possession or inherence.","Two passwords are both knowledge factors, so they are not two different categories.","Changing a password does not create a second authentication factor."],
+ q4:["Deleting evidence can hinder investigation and recovery; report through the proper channel.","Follow the organisation's incident process so trained responders can coordinate containment and recovery.","Stay within your authorised role and scope; do not expand access during an incident."]
+};
+quiz?.addEventListener("submit",event=>{
+ event.preventDefault();
+ let score=0;const results=document.getElementById("quizResults");results.replaceChildren();
+ Object.entries(quizAnswers).forEach(([name,correct],index)=>{
+  const selected=quiz.querySelector('input[name="'+name+'"]:checked');
+  const correctIndex=["a","b","c"].indexOf(correct);
+  if(selected?.value===correct)score++;
+  const line=document.createElement("p");line.className="quiz-result";
+  const heading=document.createElement("strong");heading.textContent="0"+(index+1)+" / "+(selected?.value===correct?"Correct":"Review this one");
+  const explanation=document.createElement("span");explanation.textContent=quizExplanations[name][selected?["a","b","c"].indexOf(selected.value):correctIndex];
+  line.append(heading,explanation);results.append(line);
+ });
+ document.getElementById("quizScore").textContent=score+" / 4 CORRECT";
+ results.hidden=false;
+});
+document.getElementById("quizReset")?.addEventListener("click",()=>{
+ window.setTimeout(()=>{document.getElementById("quizResults").hidden=true;document.getElementById("quizScore").textContent="NOT SUBMITTED";},0);
+});
